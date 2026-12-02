@@ -65,13 +65,16 @@ export default function AlertsPage() {
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
       <h1 className="text-2xl font-bold text-text mb-2">
-        Get Notified of New Trials
+        {alertsEnabled ? "Get Notified of New Trials" : "Email Alerts Are Paused"}
       </h1>
       {!alertsEnabled ? (
         <div className="bg-surface rounded-lg border border-gray-200 p-6">
           <p className="text-muted">
             Email alerts are paused while delivery is being configured. For now,
-            use the source status page or contact{" "}
+            <a href="/" className="text-primary hover:underline">search current listings</a>{" "}
+            and confirm availability with the institution. You can also check the{" "}
+            <a href="/status" className="text-primary hover:underline">source status page</a>{" "}
+            or contact{" "}
             <a
               href="mailto:evan@nisonco.com"
               className="text-primary hover:underline"
