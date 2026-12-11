@@ -52,10 +52,34 @@ export default function HomePage() {
           ))}
         </nav>
       </section>
+      <section id="how-to-search" aria-labelledby="search-example" className="max-w-7xl mx-auto px-4 pt-6 scroll-mt-4">
+        <div className="rounded-lg border border-primary/10 bg-surface p-4 sm:p-5">
+          <h2 id="search-example" className="text-xl font-bold text-text">
+            Example: Search for dog lymphoma trials
+          </h2>
+          <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-muted">
+            <li>
+              <a href="/?species=dog&q=lymphoma#trial-search" className="text-primary underline underline-offset-4">
+                Search dog lymphoma trials
+              </a>{" "}
+              to look for lymphoma listings with the dog filter already selected.
+            </li>
+            <li>
+              Under Status, select Recruiting to see studies listed as seeking
+              participants. On a phone, tap Show Filters first. Unknown means the
+              listing does not tell us whether enrollment is open.
+            </li>
+            <li>
+              Open a result and select View on Institution Website. Ask the study
+              team whether enrollment is still open and what makes a dog eligible.
+            </li>
+          </ol>
+        </div>
+      </section>
       <div id="trial-search" className="scroll-mt-4">
         <HomeSearch />
       </div>
-      <section id="how-to-search" aria-labelledby="trials-explained" className="max-w-7xl mx-auto px-4 py-8 scroll-mt-4 border-t border-primary/10">
+      <section aria-labelledby="trials-explained" className="max-w-7xl mx-auto px-4 py-8 border-t border-primary/10">
         <div className="grid gap-8 lg:grid-cols-2">
           <div>
             <h2 id="trials-explained" className="text-2xl font-bold text-text">
@@ -78,27 +102,14 @@ export default function HomePage() {
             </p>
           </div>
           <div>
-            <h2 className="text-2xl font-bold text-text">How to search VetTrials</h2>
-            <ol className="mt-3 list-decimal pl-5 space-y-3 text-muted leading-relaxed">
-              <li>
-                Start with a species above or type a condition or treatment into
-                the search box. For example, search for{" "}
-                <a href="/?q=lymphoma#trial-search" className="text-primary underline underline-offset-4">lymphoma</a>.
-              </li>
-              <li>
-                Narrow the results by condition, state, institution, or listed
-                enrollment status. On a phone, tap Show Filters. You can also browse{" "}
-                <a href="/?species=dog&condition=oncology#trial-search" className="text-primary underline underline-offset-4">dog oncology trials</a>,{" "}
-                <a href="/?species=cat&condition=nephrology#trial-search" className="text-primary underline underline-offset-4">cat kidney trials</a>, or{" "}
-                <a href="/?species=horse#trial-search" className="text-primary underline underline-offset-4">horse trials</a>.
-              </li>
-              <li>
-                Open a listing and follow its institution link. Confirm whether
-                the study is accepting patients and what participation involves.
-                A Recruiting label in this directory is not confirmation of an
-                available place.
-              </li>
-            </ol>
+            <h2 className="text-2xl font-bold text-text">More ways to search</h2>
+            <p className="mt-3 text-muted leading-relaxed">
+              Search by condition or treatment, then narrow the results by species,
+              state, or institution. You can also browse{" "}
+              <a href="/?species=dog&condition=oncology#trial-search" className="text-primary underline underline-offset-4">dog oncology trials</a>,{" "}
+              <a href="/?species=cat&condition=nephrology#trial-search" className="text-primary underline underline-offset-4">cat kidney trials</a>, or{" "}
+              <a href="/?species=horse#trial-search" className="text-primary underline underline-offset-4">horse trials</a>.
+            </p>
           </div>
         </div>
         <p className="mt-6 text-sm text-muted leading-relaxed max-w-4xl">
