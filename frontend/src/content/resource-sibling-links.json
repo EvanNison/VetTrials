@@ -124,5 +124,59 @@
     "text": "canine osteosarcoma clinical trials",
     "target": "https://vettrials.org/resources/canine-osteosarcoma-clinical-trials",
     "originalMarkdown": "[canine osteosarcoma clinical trials](https://vettrials.org/resources/canine-osteosarcoma-clinical-trials)"
+  },
+  {
+    "sourceSlug": "canine-lymphoma-clinical-trials",
+    "text": "CHOP-based protocol",
+    "target": "https://vettrials.org/resources/lymphoma-in-dogs-treatment",
+    "originalMarkdown": "[CHOP-based protocol](https://vettrials.org/resources/lymphoma-in-dogs-treatment)"
+  },
+  {
+    "sourceSlug": "dog-bladder-cancer-clinical-trials",
+    "text": "fractionated radiation therapy",
+    "target": "https://vettrials.org/resources/radiation-therapy-for-dogs-cost",
+    "originalMarkdown": "[fractionated radiation therapy](https://vettrials.org/resources/radiation-therapy-for-dogs-cost)"
+  },
+  {
+    "sourceSlug": "canine-osteosarcoma-clinical-trials",
+    "text": "Stereotactic body radiation therapy",
+    "target": "https://vettrials.org/resources/radiation-therapy-for-dogs-cost",
+    "originalMarkdown": "[Stereotactic body radiation therapy](https://vettrials.org/resources/radiation-therapy-for-dogs-cost)"
+  },
+  {
+    "sourceSlug": "dog-cancer-clinical-trials",
+    "text": "new approaches to surgery or radiation therapy",
+    "target": "https://vettrials.org/resources/radiation-therapy-for-dogs-cost",
+    "originalMarkdown": "new approaches to surgery or [radiation therapy](https://vettrials.org/resources/radiation-therapy-for-dogs-cost)"
+  },
+  {
+    "sourceSlug": "dog-chemo-cost",
+    "text": "teaching hospitals publish themselves",
+    "target": "https://vettrials.org/resources/veterinary-teaching-hospitals",
+    "originalMarkdown": "[teaching hospitals](https://vettrials.org/resources/veterinary-teaching-hospitals) publish themselves"
+  },
+  {
+    "sourceSlug": "dog-cancer-clinical-trials",
+    "text": "trials at the teaching hospital",
+    "target": "https://vettrials.org/resources/veterinary-teaching-hospitals",
+    "originalMarkdown": "trials at the [teaching hospital](https://vettrials.org/resources/veterinary-teaching-hospitals)"
+  },
+  {
+    "sourceSlug": "dog-cancer-clinical-trials",
+    "text": "informed consent is not a contract",
+    "target": "https://vettrials.org/resources/clinical-trials-for-dogs",
+    "originalMarkdown": "[informed consent](https://vettrials.org/resources/clinical-trials-for-dogs) is not a contract"
+  },
+  {
+    "sourceSlug": "radiation-therapy-for-dogs-cost",
+    "text": "Some funded clinical trials cover the radiation itself",
+    "target": "https://vettrials.org/resources/clinical-trials-for-dogs",
+    "originalMarkdown": "Some funded [clinical trials](https://vettrials.org/resources/clinical-trials-for-dogs) cover the radiation itself"
+  },
+  {
+    "sourceSlug": "veterinary-teaching-hospitals",
+    "text": "Many of them run clinical trials that test new treatments in pets",
+    "target": "https://vettrials.org/resources/clinical-trials-for-dogs",
+    "originalMarkdown": "Many of them run [clinical trials](https://vettrials.org/resources/clinical-trials-for-dogs) that test new treatments in pets"
   }
 ]

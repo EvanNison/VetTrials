@@ -5,11 +5,19 @@
     "canine-osteosarcoma-clinical-trials",
     "dog-cancer-clinical-trials",
     "dog-chemo-cost",
-    "dog-arthritis-clinical-trials"
+    "dog-arthritis-clinical-trials",
+    "lymphoma-in-dogs-treatment",
+    "veterinary-teaching-hospitals",
+    "radiation-therapy-for-dogs-cost",
+    "clinical-trials-for-dogs"
   ],
   "verifiedLiveSiblingSlugs": [
     "canine-lymphoma-clinical-trials",
     "dog-bladder-cancer-clinical-trials",
-    "canine-osteosarcoma-clinical-trials"
+    "canine-osteosarcoma-clinical-trials",
+    "lymphoma-in-dogs-treatment",
+    "veterinary-teaching-hospitals",
+    "radiation-therapy-for-dogs-cost",
+    "clinical-trials-for-dogs"
   ]
 }

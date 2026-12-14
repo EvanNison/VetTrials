@@ -29,7 +29,19 @@ export function CopyBlocks({ body, omitH1 = false }: { body: string; omitH1?: bo
       if (heading[1].length === 2) return <h2 key={i} className="text-2xl font-semibold leading-snug pt-4 text-primary"><InlineCopy text={heading[2]} /></h2>;
       return <h3 key={i} className="text-xl font-semibold leading-snug pt-2"><InlineCopy text={heading[2]} /></h3>;
     }
-    if (block.split('\n').every(line => line.startsWith('- '))) return <ul key={i} className="list-disc pl-6 space-y-2">{block.split('\n').map((line, n) => <li key={n}><InlineCopy text={line.slice(2)} /></li>)}</ul>;
+    const lines = block.split('\n');
+    const soleLink = block.match(/^\[([^\]]+)\]\((https:\/\/vettrials\.org\/[^\s)]*)\)$/);
+    if (soleLink) return <p key={i} className="seo-cta-link pt-1"><a href={localHref(soleLink[2])} className="inline-flex items-center px-4 py-2 bg-primary text-white rounded-md text-sm font-medium hover:bg-primary-light transition-colors">{soleLink[1]}</a></p>;
+    if (lines.every(line => /^\d+\. /.test(line))) return <ol key={i} className="list-decimal pl-6 space-y-2">{lines.map((line, n) => <li key={n}><InlineCopy text={line.replace(/^\d+\. /, '')} /></li>)}</ol>;
+    if (lines.length > 2 && lines.every(line => line.startsWith('|')) && /^\|[\s|:-]+\|$/.test(lines[1])) {
+      const cells = (line: string) => line.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+      const head = cells(lines[0]);
+      return <div key={i} className="seo-table"><table className="w-full border-collapse text-sm">
+        <thead><tr>{head.map((h, n) => <th key={n} scope="col" className="bg-primary text-white text-left align-top p-3 border border-primary/30">{h}</th>)}</tr></thead>
+        <tbody>{lines.slice(2).map((row, r) => <tr key={r} className="even:bg-primary/5">{cells(row).map((c, n) => <td key={n} data-label={head[n]} className="align-top p-3 border border-gray-200"><InlineCopy text={c} /></td>)}</tr>)}</tbody>
+      </table></div>;
+    }
+    if (lines.every(line => line.startsWith('- '))) return <ul key={i} className="list-disc pl-6 space-y-2">{block.split('\n').map((line, n) => <li key={n}><InlineCopy text={line.slice(2)} /></li>)}</ul>;
     return <p key={i}><InlineCopy text={block.replace(/\n/g, ' ')} /></p>;
   })}</div>;
 }

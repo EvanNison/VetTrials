@@ -8,7 +8,7 @@ type ResourceImage = { src: string; alt: string; width: number; height: number; 
 type ResourceCta = { heading: string; text: string; primaryLabel: string; primaryHref: string; secondaryLabel?: string; secondaryHref?: string };
 type Resource = {
   slug: string; title: string; heading: string; description: string; canonical: string; body: string;
-  updated?: string; byline?: string; image?: ResourceImage; cta?: ResourceCta;
+  updated?: string; published?: string; schema?: string; byline?: string; image?: ResourceImage; cta?: ResourceCta;
 };
 const resources = visibleResources as Resource[];
 
@@ -62,6 +62,7 @@ export default async function ResourcePage({ params }: Props) {
       </div>
     </aside>}
     <JsonLd data={{ '@context': 'https://schema.org', '@type': 'WebPage', '@id': canonical, url: canonical, name: resource.title, description: resource.description, inLanguage: 'en', ...(resource.updated ? { dateModified: resource.updated } : {}), ...(image ? { primaryImageOfPage: { '@type': 'ImageObject', url: publicAbsoluteUrl(image.src), caption: image.alt } } : {}), isPartOf: { '@type': 'WebSite', name: 'VetTrials', url: publicAbsoluteUrl('/') }, citation: [...new Set([...resource.body.matchAll(/\]\((https:\/\/(?!vettrials.org)[^)]+)\)/g)].map(m => m[1]))] }} />
+    {resource.schema === 'Article' && <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Article', headline: resource.heading, description: resource.description, url: canonical, mainEntityOfPage: canonical, inLanguage: 'en', ...(resource.published ? { datePublished: resource.published } : {}), ...(resource.updated ? { dateModified: resource.updated } : {}), ...(image ? { image: publicAbsoluteUrl(image.src) } : {}), author: { '@type': 'Organization', name: 'VetTrials', url: publicAbsoluteUrl('/') }, publisher: { '@type': 'Organization', name: 'VetTrials', url: publicAbsoluteUrl('/') } }} />}
     <JsonLd data={{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'VetTrials', item: publicAbsoluteUrl('/') }, { '@type': 'ListItem', position: 2, name: resource.heading, item: canonical }] }} />
   </div>;
 }

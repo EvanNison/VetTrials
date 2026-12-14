@@ -19,3 +19,12 @@ body {
   background-color: var(--color-bg);
   color: var(--color-text);
 }
+
+@media (max-width: 640px) {
+  .seo-table table, .seo-table tbody, .seo-table tr, .seo-table td { display: block; width: 100%; }
+  .seo-table thead { display: none; }
+  .seo-table tr { margin-bottom: 0.75rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; overflow: hidden; background: #fff; }
+  .seo-table td { border: 0; border-bottom: 1px solid #f0f0f0; padding: 0.5rem 0.75rem; }
+  .seo-table td:last-child { border-bottom: 0; }
+  .seo-table td::before { content: attr(data-label); display: block; font-weight: 600; font-size: 0.75rem; color: var(--color-primary); }
+}
