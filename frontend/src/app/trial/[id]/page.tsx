@@ -1,11 +1,12 @@
-"use client";
-
-import { useQuery } from "@tanstack/react-query";
-import { useParams } from "next/navigation";
-import { getTrial } from "@/lib/api";
 import { StatusBadge } from "@/components/StatusBadge";
 import { SpeciesList } from "@/components/SpeciesIcon";
-import { useState } from "react";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/JsonLd";
+import { publicMetadata } from "@/lib/metadata";
+import { absoluteUrl } from "@/lib/site";
+import { getPublicTrial } from "@/lib/public-trial";
+import { PrintTrial, ShareTrial, TrialCriteria } from "./TrialActions";
 
 const CATEGORY_LABELS: Record<string, string> = {
   oncology: "Oncology", cardiology: "Cardiology", neurology: "Neurology",
@@ -31,56 +32,69 @@ function formatDate(dateStr: string) {
   });
 }
 
-export default function TrialDetailPage() {
-  const params = useParams();
-  const id = parseInt(params.id as string, 10);
-  const [showCriteria, setShowCriteria] = useState(false);
-  const [copied, setCopied] = useState(false);
+type Props = { params: Promise<{ id: string }> };
 
-  const { data, isLoading, error } = useQuery({
-    queryKey: ["trial", id],
-    queryFn: () => getTrial(id),
-    enabled: !isNaN(id),
-  });
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
+  const trial = await getPublicTrial(id);
+  if (!trial) notFound();
 
-  const trial = data?.data;
+  const scope = trial.conditionSpecific?.trim() || trial.species.join(", ");
+  const details = [trial.source.name, scope].filter(Boolean).join(" · ");
+  const summary = trial.eligibilitySummary?.trim().replace(/\s+/g, " ");
+  const clip = (text: string, length: number) =>
+    text.length > length ? `${text.slice(0, length - 1).trimEnd()}…` : text;
+  const context = clip(details, 60);
+  const headline = clip(trial.title, 154 - context.length);
+  const description = summary
+    ? clip(`${headline} | ${context}. ${summary}`, 160)
+    : `${headline} | ${context}.`;
 
-  if (isLoading) {
-    return (
-      <div className="max-w-4xl mx-auto px-4 py-6 animate-pulse">
-        <div className="h-6 bg-gray-200 rounded w-32 mb-6" />
-        <div className="h-8 bg-gray-200 rounded w-3/4 mb-4" />
-        <div className="h-5 bg-gray-200 rounded w-1/2 mb-8" />
-        <div className="h-40 bg-gray-200 rounded mb-4" />
-      </div>
-    );
-  }
+  return {
+    ...publicMetadata(trial.title, description, `/trial/${trial.id}`),
+    ...(trial.isActive ? {} : { robots: { index: false, follow: true } }),
+  };
+}
 
-  if (error || !trial) {
-    return (
-      <div className="max-w-4xl mx-auto px-4 py-6">
-        <a href="/" className="text-secondary hover:underline text-sm mb-6 inline-block">
-          &larr; Back to results
-        </a>
-        <div className="bg-danger/5 border border-danger/20 rounded-lg p-6 text-center">
-          <p className="text-danger font-medium">Trial not found</p>
-        </div>
-      </div>
-    );
-  }
+export default async function TrialDetailPage({ params }: Props) {
+  const { id } = await params;
+  const trial = await getPublicTrial(id);
+  if (!trial) notFound();
 
   const location = [trial.locationCity, trial.locationState].filter(Boolean).join(", ");
   const category = CATEGORY_LABELS[trial.conditionCategory] || trial.conditionCategory;
   const financial = trial.financialInfo ? FINANCIAL_LABELS[trial.financialInfo] || trial.financialInfo : null;
 
-  const handleShare = async () => {
-    await navigator.clipboard.writeText(window.location.href);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+  const canonical = absoluteUrl(`/trial/${trial.id}`);
+  const source = trial.sourceUrl?.startsWith("http") ? trial.sourceUrl : trial.source.url;
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-6">
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "VetTrials", item: absoluteUrl("/") },
+              { "@type": "ListItem", position: 2, name: trial.title, item: canonical },
+            ],
+          },
+          {
+            "@type": "WebPage",
+            "@id": canonical,
+            url: canonical,
+            name: trial.title,
+            inLanguage: "en",
+            ...(source ? { citation: source } : {}),
+            mainEntity: {
+              "@type": "Thing",
+              additionalType: "Veterinary clinical trial",
+              name: trial.title,
+            },
+          },
+        ],
+      }} />
       <a href="/" className="text-secondary hover:underline text-sm mb-6 inline-block">
         &larr; Back to results
       </a>
@@ -136,21 +150,7 @@ export default function TrialDetailPage() {
                 {trial.eligibilitySummary}
               </p>
             )}
-            {trial.eligibilityDetails && (
-              <>
-                <button
-                  onClick={() => setShowCriteria(!showCriteria)}
-                  className="text-sm text-secondary hover:underline"
-                >
-                  {showCriteria ? "Hide" : "Show"} full criteria
-                </button>
-                {showCriteria && (
-                  <div className="mt-3 p-4 bg-gray-50 rounded-md text-sm whitespace-pre-wrap">
-                    {trial.eligibilityDetails}
-                  </div>
-                )}
-              </>
-            )}
+            {trial.eligibilityDetails && <TrialCriteria details={trial.eligibilityDetails} />}
           </div>
         )}
 
@@ -208,9 +208,9 @@ export default function TrialDetailPage() {
           </div>
 
           <div className="flex flex-wrap gap-3">
-            {trial.source.url && (
+            {source && (
               <a
-                href={trial.sourceUrl?.startsWith("http") ? trial.sourceUrl : trial.source.url}
+                href={source}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-2 bg-primary text-white rounded-md text-sm hover:bg-primary-light transition-colors"
@@ -221,18 +221,8 @@ export default function TrialDetailPage() {
                 </svg>
               </a>
             )}
-            <button
-              onClick={handleShare}
-              className="inline-flex items-center gap-1.5 px-4 py-2 border border-gray-300 rounded-md text-sm hover:bg-gray-50 transition-colors"
-            >
-              {copied ? "Copied!" : "Share This Trial"}
-            </button>
-            <button
-              onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 px-4 py-2 border border-gray-300 rounded-md text-sm hover:bg-gray-50 transition-colors"
-            >
-              Print Summary
-            </button>
+            <ShareTrial />
+            <PrintTrial />
           </div>
         </div>
       </div>

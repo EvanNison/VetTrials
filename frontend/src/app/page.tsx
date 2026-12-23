@@ -1,4 +1,7 @@
+import { PageJsonLd } from "@/components/JsonLd";
+import { absoluteUrl } from "@/lib/site";
 import type { Metadata } from "next";
+import { socialImage } from "@/lib/metadata";
 import HomeSearch from "./HomeSearch";
 
 export const metadata: Metadata = {
@@ -10,6 +13,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
+    images: [socialImage],
     siteName: "VetTrials",
     url: "/",
     title: "Veterinary Clinical Trials for Dogs, Cats & Horses | VetTrials",
@@ -17,7 +21,8 @@ export const metadata: Metadata = {
       "Search veterinary research listings by species, condition and location. Confirm availability and eligibility with the study institution.",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
+    images: [socialImage],
     title: "Veterinary Clinical Trials for Dogs, Cats & Horses | VetTrials",
     description:
       "Search veterinary research listings by species, condition and location. Confirm study details with the institution.",
@@ -27,6 +32,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
+      <PageJsonLd url={absoluteUrl("/")} name="Find veterinary clinical trials" />
       <section className="max-w-7xl mx-auto px-4 pt-8">
         <h1 className="text-3xl font-bold text-text">
           Find veterinary clinical trials

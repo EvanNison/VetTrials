@@ -1,16 +1,20 @@
-import type { Metadata } from "next";
+import { PageJsonLd } from "@/components/JsonLd";
+import { absoluteUrl } from "@/lib/site";
+import { publicMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Clinical Trial Alerts",
-  description:
-    "Get notified when new veterinary clinical trials match your interests.",
-  alternates: { canonical: "/alerts" },
-};
+export const metadata = publicMetadata(
+  "Clinical Trial Alerts",
+  "Check the availability of email alerts for new veterinary clinical trial listings.",
+  "/alerts",
+);
 
 export default function AlertsLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return <>
+    <PageJsonLd url={absoluteUrl("/alerts")} name="Clinical Trial Alerts" />
+    {children}
+  </>;
 }

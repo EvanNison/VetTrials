@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
+import { JsonLd } from "@/components/JsonLd";
+import { socialImage } from "@/lib/metadata";
+import { resourcePreview } from "@/lib/resources";
 import { Providers } from "@/components/Providers";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -25,6 +28,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: "website",
+    images: [socialImage],
     siteName: SITE_NAME,
     url: SITE_URL,
     title: "VetTrials: Search Veterinary Clinical Trials",
@@ -32,15 +36,13 @@ export const metadata: Metadata = {
       "Find recruiting veterinary clinical trials for dogs, cats, horses, and other animals across 30+ institutions.",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
+    images: [socialImage],
     title: "VetTrials: Search Veterinary Clinical Trials",
     description:
       "Find recruiting veterinary clinical trials across 30+ institutions.",
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: resourcePreview ? { index: false, follow: false, noarchive: true } : { index: true, follow: true },
   verification: googleSiteVerification
     ? { google: googleSiteVerification }
     : undefined,
@@ -54,6 +56,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="min-h-screen flex flex-col">
+        <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: SITE_URL }} />
         <Providers>
           <header className="bg-primary text-white shadow-md">
             <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">

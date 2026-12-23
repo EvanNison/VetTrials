@@ -1,17 +1,17 @@
-import type { Metadata } from "next";
+import { PageJsonLd } from "@/components/JsonLd";
+import { absoluteUrl } from "@/lib/site";
+import { publicMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Legal & Takedown",
-  description:
-    "VetTrials data sourcing policy, takedown procedure, and contact information for institutions.",
-  alternates: {
-    canonical: "/legal",
-  },
-};
+export const metadata = publicMetadata(
+  "Legal & Takedown",
+  "VetTrials data sourcing policy, takedown procedure, and contact information for institutions.",
+  "/legal",
+);
 
 export default function LegalPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-10">
+      <PageJsonLd url={absoluteUrl("/legal")} name="Legal & Data-Use Policy" />
       <h1 className="text-3xl font-bold text-text mb-6">
         Legal &amp; Data-Use Policy
       </h1>

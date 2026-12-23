@@ -1,17 +1,17 @@
-import type { Metadata } from "next";
+import { PageJsonLd } from "@/components/JsonLd";
+import { absoluteUrl } from "@/lib/site";
+import { publicMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Learn how VetTrials aggregates veterinary clinical trials from 30+ universities and institutions.",
-  alternates: {
-    canonical: "/about",
-  },
-};
+export const metadata = publicMetadata(
+  "About",
+  "Learn how VetTrials aggregates veterinary clinical trials from 30+ universities and institutions.",
+  "/about",
+);
 
 export default function AboutPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-10">
+      <PageJsonLd url={absoluteUrl("/about")} name="About VetTrials" type="AboutPage" />
       <h1 className="text-3xl font-bold text-text mb-6">About VetTrials</h1>
 
       <section className="prose prose-sm max-w-none space-y-5 text-text">
