@@ -74,7 +74,7 @@ export default function StatusPage() {
                 Trials
               </th>
               <th className="text-center px-4 py-3 font-semibold text-muted">
-                Last Verified
+                Last successful check
               </th>
               <th className="text-center px-4 py-3 font-semibold text-muted">
                 Last Attempt
@@ -113,7 +113,7 @@ export default function StatusPage() {
                       className="text-danger"
                       title={source.lastError || undefined}
                     >
-                      Failed
+                      {/\bHTTP 403\b/i.test(source.lastError ?? "") ? "Permission or manual check needed" : "Failed"}
                     </span>
                   ) : source.lastSuccess ? (
                     <span className={isStale(source.lastSuccess) ? "text-warning" : "text-success"}>

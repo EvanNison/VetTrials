@@ -201,7 +201,7 @@ export default async function TrialDetailPage({ params }: Props) {
           </h2>
           <div className="space-y-1 text-sm text-muted mb-4">
             <p>First listed: {formatDate(trial.firstSeen)}</p>
-            <p>Last verified: {formatDate(trial.lastSeen)}</p>
+            <p>Last seen on the source page: {formatDate(trial.lastSeen)}. Confirm enrollment with the study team.</p>
             {trial.avmaRegistryId && (
               <p>AVMA Registry: {trial.avmaRegistryId}</p>
             )}

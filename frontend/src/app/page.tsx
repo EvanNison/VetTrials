@@ -1,3 +1,4 @@
+import { SourceNotice } from "@/components/SourceNotice";
 import { PageJsonLd } from "@/components/JsonLd";
 import { absoluteUrl } from "@/lib/site";
 import type { Metadata } from "next";
@@ -42,6 +43,7 @@ export default function HomePage() {
           animals in one free directory. Every listing links to its source so you
           can follow up with the institution conducting the study.
         </p>
+        <SourceNotice />
         <nav aria-label="Browse trials by animal" className="mt-5 grid gap-2 sm:grid-cols-3 max-w-3xl">
           {[
             ["dog", "dogs"],
