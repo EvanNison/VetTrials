@@ -53,10 +53,6 @@ jobs:
         working-directory: backend
         run: npx prisma generate
 
-      - name: Seed source metadata
-        working-directory: backend
-        run: npm run seed
-
       - name: Scrape all sources
         working-directory: backend
         run: npm run scrape:all
