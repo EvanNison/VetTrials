@@ -1,3 +1,4 @@
+import { needsPermission } from "./permission.js";
 import { chromium, type Browser } from "playwright";
 import { createHash } from "crypto";
 import prisma from "../db/client.js";
@@ -588,6 +589,10 @@ async function processExtractionResults(
 }
 
 export async function scrapeSource(source: Source): Promise<void> {
+  if (needsPermission(source.lastError)) {
+    console.warn(`[SCRAPE] ${source.name}: HTTP 403, awaiting permission or manual review`);
+    return;
+  }
   const sourceLock = await acquireLock(
     `scrape:source:${source.id}`,
     SOURCE_LOCK_TTL_MS
